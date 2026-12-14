@@ -180,16 +180,17 @@ function render(focus = true) {
   const raw = location.hash.slice(1);
   if (raw === 'main') { main.focus(); return; }
   const route = raw.match(/^module-([0-5])(?:\/(\d+|final))?$/);
-  const page = route ? 'module-' + route[1] : raw === 'exam' ? 'exam' : 'home';
+  const page = route ? 'module-' + route[1] : ['exam', 'board'].includes(raw) ? raw : 'home';
   if (page !== currentPage) {
     clearInterval(ticker);
     currentPage = page;
-    main.innerHTML = route ? modulePage(Number(route[1])) : page === 'exam' ? exam() : home();
+    main.innerHTML = route ? modulePage(Number(route[1])) : page === 'exam' ? exam() : page === 'board' ? boardPage() : home();
     document.querySelectorAll('[data-page]').forEach(link => {
-      const active = page === 'exam' ? 'exam' : 'home';
+      const active = page.startsWith('module-') ? 'home' : page;
       if (link.dataset.page === active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
+    if (page === 'board') mountBoard(main.querySelector('#skill-board'));
     if (page === 'exam') {
       updateTimer();
       ticker = setInterval(updateTimer, 1000);

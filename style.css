@@ -75,3 +75,32 @@ caption { text-align: left; font-weight: 690; margin-bottom: .35rem; }
 th, td { padding: .35rem .6rem; text-align: left; border-bottom: 1px solid var(--line); }
 th { background: var(--pale); }
 pre { overflow-x: auto; padding: .9rem; border-radius: 9px; background: var(--pale); }
+
+.board-toolbar, .board-tools { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+.board-toolbar label { flex: 1 1 240px; }
+.board-tools { justify-content: space-between; margin-block: 1rem .25rem; }
+.board-tools select { width: auto; max-width: 100%; }
+#skill-board input, #skill-board select { color: var(--ink); background: white; border: 1px solid #718477; border-radius: 7px; padding: .38rem .5rem; min-height: 38px; }
+#skill-board input, .skill-card select { display: block; width: 100%; }
+.skill-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; align-items: stretch; margin-top: .9rem; }
+.skill-column { padding: .75rem; border: 1px solid var(--line); border-radius: 14px; min-height: 9rem; }
+.skill-column[data-level="0"] { background: #fae7ec; }
+.skill-column[data-level="1"] { background: #fbf0d2; }
+.skill-column[data-level="2"] { background: #e2f0de; }
+.skill-column h2 { font-size: clamp(1rem, 2vw, 1.24rem); }
+.skill-column h2 span { display: inline-block; font-size: .85rem; border-radius: 1rem; padding: .1rem .45rem; background: var(--white); }
+.skill-card { border: 1px solid var(--card-border); border-radius: 10px; margin-top: .55rem; background: var(--card-color); }
+.skill-column[data-level="0"] { --card-color: #ffe193; --card-border: #b38339; }
+.skill-column[data-level="1"] { --card-color: #bde1f6; --card-border: #5e8ca6; }
+.skill-column[data-level="2"] { --card-color: #e4cff9; --card-border: #9473b2; }
+.skill-card > summary { display: block; list-style: none; padding: .68rem .75rem; overflow-wrap: anywhere; color: var(--ink); cursor: grab; }
+.skill-card > summary::-webkit-details-marker { display: none; }
+.skill-card > summary:hover { text-decoration: underline; }
+.skill-card > summary:active { cursor: grabbing; }
+.skill-card-body { padding: .15rem .75rem .75rem; }
+.skill-card label { display: block; font-size: .88rem; cursor: auto; }
+.skill-time { display: flex; flex-wrap: wrap; align-items: end; gap: .4rem; margin-top: .5rem; }
+.skill-time label { flex: 1 1 105px; }
+.skill-time button { min-height: 38px; font-size: .85rem; }
+.skill-remove { background: transparent; color: #823128; border: 0; padding: .15rem 0; font-size: .84rem; }
+@media (max-width: 760px) { .skill-columns { grid-template-columns: 1fr; } }
